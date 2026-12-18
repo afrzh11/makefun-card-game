@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warung Kartu Senja — Duel Kartu Warung Kopi</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="scene">
+  <!-- warung backdrop: dusk sky, string lights, hanging lamps -->
+  <div id="sky"></div>
+  <div id="stringlights" aria-hidden="true"></div>
+  <div class="lamp lamp-a" aria-hidden="true"><span></span></div>
+  <div class="lamp lamp-b" aria-hidden="true"><span></span></div>
+  <div class="lamp lamp-c" aria-hidden="true"><span></span></div>
+  <div id="signboard">WARUNG KARTU SENJA<span>duel menu • kopi • sambal • martabak</span></div>
+
+  <header id="topbar">
+    <div class="pill" id="round-pill">RONDE <b id="round-num">1</b>/8</div>
+    <div class="pill" id="score-pill">SKOR <b id="score-num">0</b></div>
+    <div class="pill" id="deck-pill">DEK <b id="deck-num">24</b> kartu</div>
+    <div class="pill combo-pill" id="combo-pill">KOMBO <b id="combo-num">×0</b></div>
+    <button class="pill btn-pill" id="mute-btn" title="Suara (M)">🔊 Suara</button>
+    <button class="pill btn-pill" id="restart-btn" title="Mulai ulang (R)">↻ Ulang</button>
+  </header>
+
+  <main id="table">
+    <!-- opponent side -->
+    <section id="opponent" class="fighter">
+      <div class="avatar-wrap">
+        <div class="avatar" id="opp-avatar">🧔🏽</div>
+        <div class="fighter-name">Bang Jaka<small>juragan warung sebelah</small></div>
+      </div>
+      <div class="vitals">
+        <div class="bar-label"><span>KESABARAN LAWAN</span><b id="opp-hp-num">30/30</b></div>
+        <div class="bar hp-bar"><div class="bar-fill opp-fill" id="opp-hp-fill"></div></div>
+        <div class="badges">
+          <span class="badge shield-badge" id="opp-shield">🛡 0</span>
+          <span class="badge burn-badge" id="opp-burn">🌶 terbakar 0</span>
+        </div>
+      </div>
+      <div id="opp-hand" aria-label="Kartu lawan"></div>
+    </section>
+
+    <!-- middle strip: played cards + floating numbers -->
+    <section id="arena">
+      <div id="played-opp" class="played-slot"></div>
+      <div id="versus">VS</div>
+      <div id="played-you" class="played-slot"></div>
+      <div id="floaters"></div>
+      <div id="banner"></div>
+    </section>
+
+    <!-- player side -->
+    <section id="player" class="fighter">
+      <div class="avatar-wrap">
+        <div class="avatar" id="you-avatar">🧑🏽</div>
+        <div class="fighter-name">Kamu<small>pelanggan setia senja</small></div>
+      </div>
+      <div class="vitals">
+        <div class="bar-label"><span>KESABARANMU</span><b id="you-hp-num">30/30</b></div>
+        <div class="bar hp-bar"><div class="bar-fill you-fill" id="you-hp-fill"></div></div>
+        <div class="badges">
+          <span class="badge shield-badge" id="you-shield">🛡 0</span>
+          <span class="badge burn-badge" id="you-burn">🌶 terbakar 0</span>
+          <span class="badge energy-badge" id="energy-badge">⚡ Energi 3/3</span>
+        </div>
+      </div>
+      <div id="turn-actions">
+        <button id="play-btn" disabled>🃏 Mainkan Kartu</button>
+        <button id="end-btn">Selesai → Giliran Lawan</button>
+      </div>
+    </section>
+
+    <section id="hand-wrap">
+      <div id="hand-hint">Pilih kartu, lalu <b>Mainkan Kartu</b> — dua kartu sejenis berurutan = <b>KOMBO +2</b> • tombol 1–5 pilih kartu, Enter selesai</div>
+      <div id="hand"></div>
+    </section>
+
+    <aside id="log-panel">
+      <h3>📜 Catatan Duel</h3>
+      <ul id="log"></ul>
+    </aside>
+  </main>
+
+  <!-- title overlay -->
+  <div id="title-screen" class="overlay">
+    <div class="title-card">
+      <div class="title-kicker">☕ WARUNG KOPI • SENJA • HUJAN DI LUAR</div>
+      <h1>Warung Kartu<br><span>Senja</span></h1>
+      <p class="title-sub">Duel kartu menu melawan Bang Jaka. Habiskan <b>kesabarannya</b>
+      sebelum ronde ke-8 — pakai kopi buat energi, sambal buat membakar,
+      es teh buat menyembuhkan, dan rangkai <b>kombo sejenis</b> buat bonus damage.</p>
+      <div id="title-fan" aria-hidden="true"></div>
+      <button id="start-btn">▶ Mulai Duel</button>
+      <div class="howto">
+        <span>🃏 12 kartu menu unik</span><span>⚡ Energi naik tiap 2 ronde</span>
+        <span>🔥 Kombo sejenis +2</span><span>🏆 Maks 8 ronde</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- end overlay -->
+  <div id="end-screen" class="overlay hidden">
+    <div class="title-card end-card">
+      <div class="end-emoji" id="end-emoji">🏆</div>
+      <h1 id="end-title">Kamu Menang!</h1>
+      <p class="title-sub" id="end-sub">Bang Jaka menyerah dan mentraktir kopi.</p>
+      <div class="end-stats" id="end-stats"></div>
+      <button id="again-btn">↻ Main Lagi</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
